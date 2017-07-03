@@ -1,3 +1,3 @@
 *  [Configuration & Launching](configuration-and-launching)
-*  [API References](api-reference)
+*  [API Reference](api-reference)
 *  [Bidding Algorithm](bidding-algorithm)
