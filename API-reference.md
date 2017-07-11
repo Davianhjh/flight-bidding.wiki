@@ -247,7 +247,51 @@
                  "price": -1
              }
 
-8.  **Method**    GET
+7.  **Method**   GET
+
+    **Url**     
+
+             /heatLevel?flight=...&auctionid=...
+
+    **Params**
+
+             flight: 乘客的航班号
+             auctionid: 本次航班的竞拍号
+
+    **Return**  
+
+             乘客竞拍当前的加价和热度
+             {
+                 result: 1,
+                 max: 1000,
+                 delta: 20,
+                 heat: 3
+             }
+
+8.  **Method**   POST
+
+    **Url**      
+
+             /heatLevel?flight=...&auctionid=...
+
+    **Params**
+
+             delta: 乘客在之前出价的基础上的加价
+
+    **Return**
+             
+             加价成功
+             {
+                 result: 1,
+                 status: 1
+             }
+             加价失败
+             {
+                 result: 1,
+                 status: -1
+             }            
+
+9.  **Method**    GET
 
     **Url** 
     
@@ -272,6 +316,39 @@
                   "8": 480.0891370648948,
                   "9": 490.13777342731186,
                   "10": 500.1864097897289
+              }
+
+10. **Method**    POST
+
+    **Url**
+
+              /transaction?action=createBilling(confirmPayment)&flight=...&auctionid=...&method=alipay
+
+    **Params**    
+              
+              action=createBilling  用户竞拍成功，为用户创建订单
+              action=confirePayment  验证用户是否支付成功（body中加上支付宝返回的alipay_trade_app_pay_response json串）
+
+    **Return**
+
+              action=createBilling
+              {
+                  result: 1,
+                  method: "Alipay",
+                  status: false,
+                  transactionID: ...,
+                  signType: "RSA2",
+                  signedstr: ...
+              }
+              action=confirmPayment 支付成功
+              {
+                  result: 1,
+                  acknowledged: true
+              }
+              action=confirmPayment 支付失败
+              {
+                  result: 1,
+                  acknowledged: false
               }
 
 
@@ -326,7 +403,10 @@
                          "arrival": "Beijing",
                          "arrivalcode": "PEK",
                          "date": "20170630",
-                         "auctionID": "20170630CZ6605"
+                         "auctionID": "20170630CZ6605",
+                         "auctionState": "1",( 0: auction ended, 1: no auction exist, 2: auction is proceeding)
+                         "seatnum": "-1",
+                         "time": 300
                      }
                  ]
              }
@@ -348,6 +428,43 @@
              }
 
 3.  **Method**   POST
+
+    **Url**
+
+             /attendantInfo
+
+    **Params** 
+       
+             flight: "CZ6605"  空姐的航班号
+
+    **Return**
+
+             空姐指定某个航班的信息
+             {
+                 "result": 1,
+                 "person": {
+                     "name": "Adel",
+                     "tel": "1869999000",
+                     "imgurl": "http://example.img"
+                 },
+                 "flights": [
+                     {
+                         "flightno": "CZ6605",
+                         "departure": "Wuhan",
+                         "departurecode": "WUH",
+                         "arrival": "Beijing",
+                         "arrivalcode": "PEK",
+                         "date": "20170630",
+                         "auctionID": "20170630CZ6605",
+                         "auctionState": "1",( 0: auction ended, 1: no auction exist, 2: auction is proceeding)
+                         "seatnum": "-1",
+                         "time": 300
+                     }
+                 ]
+             }
+
+
+4.  **Method**   POST
 
     **Url**
 
@@ -380,7 +497,7 @@
                  "timelap": -1
              }
 
-4.  **Method**   POST
+5.  **Method**   POST
 
     **Url**
 
@@ -444,7 +561,7 @@
                  "person": []
              }
 
-5.  **Method**   POST
+6.  **Method**   POST
 
     **Url**
 
